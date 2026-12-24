@@ -7,7 +7,10 @@ object Curves {
         "ease" -> x*x*(3-2*x)
         "bounce" -> { val n=7.5625f; val d=2.75f; when { x<1/d -> n*x*x; x<2/d -> n*(x-1.5f/d).pow(2)+.75f; x<2.5f/d -> n*(x-2.25f/d).pow(2)+.9375f; else -> n*(x-2.625f/d).pow(2)+.984375f } }
         "cyclic" -> x + .12f*sin(x*2*PI).toFloat()
-        "elastic" -> (2.0.pow(-10*x)*sin((10*x-.75)*2*PI/3)+1).toFloat()
+        "elastic" -> {
+            val progress = x.toDouble()
+            (2.0.pow(-10.0 * progress) * sin((10.0 * progress - 0.75) * 2.0 * PI / 3.0) + 1.0).toFloat()
+        }
         "steps" -> floor(x*5)/5
         "random" -> (x + .12f*sin(floor(x*12)*78.233f)).coerceIn(0f,1f)
         "bezier" -> { var lo=0f; var hi=1f; repeat(16) { val m=(lo+hi)/2; val u=1-m; val bx=3*u*u*m*.25f+3*u*m*m*.75f+m*m*m; if(bx<x) lo=m else hi=m }; val m=(lo+hi)/2; 3*(1-m)*m*m+m*m*m }
